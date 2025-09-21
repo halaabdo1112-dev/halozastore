@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haloza Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+    }
+
+    /* Header */
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Products Grid */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .product-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover {
+      transform: scale(1.05);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 15px;
+    }
+
+    .product-info h3 {
+      margin: 10px 0;
+    }
+
+    .product-info p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .product-info span {
+      display: block;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .product-info button {
+      background: #27ae60;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    .product-info button:hover {
+      background: #219150;
+    }
+
+    /* About Us */
+    .about {
+      background: #ffffff;
+      padding: 40px;
+      max-width: 900px;
+      margin: 40px auto;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .about h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    .about p {
+      font-size: 16px;
+      line-height: 1.6;
+      text-align: center;
+      color: #444;
+    }
+
+    /* Best Products Table */
+    .best-products {
+      padding: 40px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .best-products h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      background: white;
+    }
+
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+
+    th, td {
+      padding: 12px;
+    }
+
+    thead {
+      background: #2c3e50;
+      color: white;
+    }
+
+    tfoot {
+      background: #ecf0f1;
+      font-weight: bold;
+    }
+
+    /* Offers Section */
+    .offers {
+      background: #fff3cd;
+      padding: 40px;
+      max-width: 800px;
+      margin: 40px auto;
+      border: 1px solid #ffeeba;
+      border-radius: 8px;
+    }
+
+    .offers h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #856404;
+    }
+
+    .offers ul {
+      list-style-type: disc;
+      padding-left: 40px;
+      font-size: 16px;
+      color: #444;
+    }
+
+    .offers li {
+      margin-bottom: 10px;
+    }
+
+    /* Order Steps Section */
+    .order-steps {
+      background: #e8f6f3;
+      padding: 40px;
+      max-width: 800px;
+      margin: 40px auto;
+      border: 1px solid #b2dfdb;
+      border-radius: 8px;
+    }
+
+    .order-steps h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #00695c;
+    }
+
+    .order-steps ol {
+      padding-left: 40px;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .order-steps li {
+      margin-bottom: 10px;
+    }
+
+    /* Contact */
+    .contact {
+      background: #ecf0f1;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .contact form {
+      max-width: 400px;
+      margin: auto;
+    }
+
+    .contact input,
+    .contact textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+    }
+
+    .contact button {
+      background: #2980b9;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .contact button:hover {
+      background: #1f6691;
+    }
+
+    /* Footer */
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Haloza Store</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About Us</a>
+      <a href="#offers">Offers</a>
+      <a href="#order">Order Steps</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Products Section -->
+  <section class="products" id="products">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1509892750181-1db0c4a78e78?w=600&auto=format&fit=crop&q=80" alt="Moon Sculpture">
+      <div class="product-info">
+        <h3>Moon Sculpture</h3>
+        <p>Decorative moon statue for your home.</p>
+        <span>$45</span>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1523293832408-7c5a8cae1abb?w=600&auto=format&fit=crop&q=80" alt="Moon Wall Art">
+      <div class="product-info">
+        <h3>Moon Wall Art</h3>
+        <p>Frame art showing moon phases.</p>
+        <span>$60</span>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1515488047349-4e342c9894f2?w=600&auto=format&fit=crop&q=80" alt="Moon Ornament">
+      <div class="product-info">
+        <h3>Moon Ornament</h3>
+        <p>Elegant ornament with moon design.</p>
+        <span>$35</span>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=600&auto=format&fit=crop&q=80" alt="Moon Dreamcatcher">
+      <div class="product-info">
+        <h3>Moon Dreamcatcher</h3>
+        <p>Dreamcatcher styled with moon phases.</p>
+        <span>$50</span>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1601087263504-e3888b30e2b6?w=600&auto=format&fit=crop&q=80" alt="Moon Light Lamp">
+      <div class="product-info">
+        <h3>Moon Light Lamp</h3>
+        <p>Ambient lamp shaped like a moon.</p>
+        <span>$80</span>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1546129277-cacfb6bd0e82?w=600&auto=format&fit=crop&q=80" alt="Moon Cushion">
+      <div class="product-info">
+        <h3>Moon Cushion</h3>
+        <p>Soft cushion with moon pattern.</p>
+        <span>$30</span>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section class="about" id="about">
+    <h2>About Us</h2>
+    <p>
+      مرحبًا بك في <strong>Haloza Store</strong> 🌙  
+      متجرنا متخصص في تقديم أرقى التحف والديكورات المستوحاة من جمال القمر.  
+      نحرص دائمًا على تقديم منتجات فريدة بجودة عالية وأسعار مناسبة لتضيف لمسة ساحرة لمنزلك.  
+      هدفنا هو أن نجعل كل ركن في بيتك يلمع مثل ضوء القمر ✨.
+    </p>
+  </section>
+
+  <!-- Best Products Table -->
+  <section class="best-products">
+    <h2>أفضل المنتجات</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>اسم المنتج</th>
+          <th>السعر</th>
+          <th>التقييم</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Moon Sculpture</td>
+          <td>$45</td>
+          <td>⭐⭐⭐⭐</td>
+        </tr>
+        <tr>
+          <td>Moon Light Lamp</td>
+          <td>$80</td>
+          <td>⭐⭐⭐⭐⭐</td>
+        </tr>
+        <tr>
+          <td>Moon Cushion</td>
+          <td>$30</td>
+          <td>⭐⭐⭐</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3">End of Table</td>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
+
+  <!-- Offers Section -->
+  <section class="offers" id="offers">
+    <h2>العروض الحالية</h2>
+    <ul>
+      <li>خصم 20% على <strong>Moon Sculpture</strong> لفترة محدودة.</li>
+      <li>اشترِ 2 واحصل على الثالثة مجانًا من <strong>Moon Cushion</strong>.</li>
+      <li>شحن مجاني على كل الطلبات فوق <strong>$100</strong>.</li>
+    </ul>
+  </section>
+
+  <!-- Order Steps Section -->
+  <section class="order-steps" id="order">
+    <h2>خطوات الشراء</h2>
+    <ol>
+      <li>تصفح المنتجات في متجر Haloza Store.</li>
+      <li>أضف المنتجات المفضلة إلى عربة التسوق.</li>
+      <li>أدخل بياناتك (الاسم، العنوان، البريد الإلكتروني).</li>
+      <li>اختر طريقة الدفع المناسبة.</li>
+      <li>أكد طلبك وانتظر التوصيل حتى باب منزلك 🚚.</li>
+    </ol>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Haloza Store. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
